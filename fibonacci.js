@@ -1,7 +1,4 @@
 export function fibonacci(n) {
-    return 1
-}
-export function fibonacci(n) {
     if (n <= 2) return 1
 
     let a = 1
