@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator</title>
+</head>
+<body>
+
+<!-- FAKULTET -->
+<div id="fakultet">
+    <h2>Fakultet</h2>
+    <form>
+        <input name="tall" placeholder="Tall" type="number">
+        <button type="submit">Regn ut fakultet</button>
+    </form>
+    <p>
+        Resultatet er: <span class="resultat"></span>
+    </p>
+</div>
+
+<!-- FIZZBUZZ -->
+<div id="fizzbuzz">
+    <h2>FizzBuzz</h2>
+    <form>
+        <input name="tall" placeholder="Tall" type="number">
+        <button type="submit">Kjør FizzBuzz</button>
+    </form>
+    <p>
+        Resultatet er: <span class="resultat"></span>
+    </p>
+</div>
+
+<!-- FIBONACCI -->
+<div id="fibonacci">
+    <h2>Fibonacci</h2>
+    <form>
+        <input name="tall" placeholder="Tall" type="number">
+        <button type="submit">Regn ut Fibonacci</button>
+    </form>
+    <p>
+        Resultatet er: <span class="resultat"></span>
+    </p>
+</div>
+
+<script type="module">
+import { fakultet } from './fakultet.js'
+import { fizzBuzz } from './fizzbuzz.js'
+import { fibonacci } from './fibonacci.js'
+
+// Fakultet
+document.querySelector('#fakultet form')
+.addEventListener('submit', evt => {
+    evt.preventDefault()
+
+    const input = document.querySelector('#fakultet input')
+    const output = document.querySelector('#fakultet .resultat')
+
+    const tall = parseInt(input.value)
+    if (isNaN(tall)) return output.textContent = ""
+
+    output.textContent = fakultet(tall)
+})
+
+// FizzBuzz
+document.querySelector('#fizzbuzz form')
+.addEventListener('submit', evt => {
+    evt.preventDefault()
+
+    const input = document.querySelector('#fizzbuzz input')
+    const output = document.querySelector('#fizzbuzz .resultat')
+
+    const tall = parseInt(input.value)
+    if (isNaN(tall)) return output.textContent = ""
+
+    output.textContent = fizzBuzz(tall)
+})
+
+// Fibonacci
+document.querySelector('#fibonacci form')
+.addEventListener('submit', evt => {
+    evt.preventDefault()
+
+    const input = document.querySelector('#fibonacci input')
+    const output = document.querySelector('#fibonacci .resultat')
+
+    const tall = parseInt(input.value)
+    if (isNaN(tall)) return output.textContent = ""
+
+    output.textContent = fibonacci(tall)
+})
+</script>
+
+</body>
+</html>
